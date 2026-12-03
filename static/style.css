@@ -1,0 +1,320 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 100%);
+    min-height: 100vh;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.navbar .brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.4rem 0.85rem;
+    border-radius: 6px;
+}
+
+.nav-links a:hover {
+    background-color: #1e293b;
+    color: #ffffff;
+}
+
+/* Container */
+.container {
+    max-width: 920px;
+    margin: 2.5rem auto;
+    padding: 0 1.25rem;
+}
+
+/* Form Card */
+.form-card {
+    background: #ffffff;
+    max-width: 480px;
+    margin: 2rem auto;
+    padding: 2.2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+.form-card h1, .form-card h2 {
+    color: #0f172a;
+    margin-bottom: 0.4rem;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.1rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    color: #334155;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    background-color: #0284c7;
+    color: #ffffff;
+    padding: 0.7rem 1.25rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background-color: #0369a1;
+}
+
+.btn-secondary {
+    background-color: #64748b;
+}
+
+.btn-secondary:hover {
+    background-color: #475569;
+}
+
+.btn-chip {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.85rem;
+    border-radius: 20px;
+}
+
+.btn-chip:hover {
+    background-color: #bae6fd;
+}
+
+.quick-cities {
+    margin-top: 1.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.quick-cities p {
+    font-size: 0.88rem;
+    color: #64748b;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+}
+
+.chip-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* Alert */
+.alert-error {
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.2rem;
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+/* Weather Dashboard */
+.search-again-bar {
+    background: #ffffff;
+    padding: 0.9rem 1.2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.search-again-bar input {
+    flex: 1;
+    min-width: 200px;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.weather-hero {
+    background: linear-gradient(135deg, #0369a1, #0ea5e9);
+    color: #ffffff;
+    padding: 2rem;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.25);
+}
+
+.location-title {
+    font-size: 1.9rem;
+    font-weight: 700;
+}
+
+.location-sub {
+    color: #e0f2fe;
+    font-size: 0.95rem;
+}
+
+.temp-display {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.temp-value {
+    font-size: 3.2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.condition-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.feels-like {
+    font-size: 0.9rem;
+    color: #e0f2fe;
+}
+
+/* Metrics Grid */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.metric-card {
+    background: #ffffff;
+    padding: 1.25rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.metric-label {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.metric-value {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* AQI Card */
+.aqi-card {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.aqi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.aqi-badge {
+    padding: 0.3rem 0.8rem;
+    border-radius: 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.aqi-good { background: #dcfce7; color: #166534; }
+.aqi-moderate { background: #fef9c3; color: #854d0e; }
+.aqi-sensitive { background: #ffedd5; color: #9a3412; }
+.aqi-unhealthy { background: #fee2e2; color: #991b1b; }
+.aqi-very-unhealthy { background: #f3e8ff; color: #6b21a8; }
+.aqi-hazardous { background: #4c0519; color: #ffffff; }
+
+.pollutants-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.8rem;
+}
+
+.pollutant-item {
+    background: #f8fafc;
+    padding: 0.8rem;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+}
+
+.pollutant-item span {
+    display: block;
+    font-size: 0.8rem;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.pollutant-item strong {
+    font-size: 1.05rem;
+    color: #0f172a;
+}

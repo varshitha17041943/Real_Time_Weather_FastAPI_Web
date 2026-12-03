@@ -1,12 +1,74 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>Data</h1>
-    <small>{{weather_information}}</small>
-</body>
-</html>
+{% extends "base.html" %}
+{% block content %}
+<form action="/weather_data" method="post" class="search-again-bar">
+    <input type="hidden" name="username" value="{{ username }}">
+    <input type="text" name="location" placeholder="Search another city..." required>
+    <button type="submit" class="btn">Search</button>
+    <a href="/search?username={{ username }}" class="btn btn-secondary">Back</a>
+</form>
+
+<div class="weather-hero">
+    <div>
+        <div class="location-title">{{ weather.location.name }}, {{ weather.location.country }}</div>
+        <div class="location-sub">{{ weather.location.region }} | Local Time: {{ weather.location.localtime }}</div>
+    </div>
+    <div class="temp-display">
+        <img src="https:{{ weather.current.condition.icon }}" alt="{{ weather.current.condition.text }}" width="64" height="64">
+        <div>
+            <div class="temp-value">{{ weather.current.temp_c }}°C</div>
+            <div class="condition-text">{{ weather.current.condition.text }}</div>
+            <div class="feels-like">Feels like {{ weather.current.feelslike_c }}°C ({{ weather.current.temp_f }}°F)</div>
+        </div>
+    </div>
+</div>
+
+<div class="metrics-grid">
+    <div class="metric-card">
+        <div class="metric-label">Humidity</div>
+        <div class="metric-value">{{ weather.current.humidity }}%</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-label">Wind Speed</div>
+        <div class="metric-value">{{ weather.current.wind_kph }} km/h ({{ weather.current.wind_dir }})</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-label">Pressure</div>
+        <div class="metric-value">{{ weather.current.pressure_mb }} mb</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-label">Visibility & UV</div>
+        <div class="metric-value">{{ weather.current.vis_km }} km | UV {{ weather.current.uv }}</div>
+    </div>
+</div>
+
+{% if weather.current.air_quality %}
+<div class="aqi-card">
+    <div class="aqi-header">
+        <h3>Air Quality Index (AQI)</h3>
+        <span class="aqi-badge {{ aqi_class }}">{{ aqi_text }}</span>
+    </div>
+    <div class="pollutants-grid">
+        <div class="pollutant-item">
+            <span>PM2.5</span>
+            <strong>{{ "%.1f"|format(weather.current.air_quality.pm2_5) }}</strong>
+        </div>
+        <div class="pollutant-item">
+            <span>PM10</span>
+            <strong>{{ "%.1f"|format(weather.current.air_quality.pm10) }}</strong>
+        </div>
+        <div class="pollutant-item">
+            <span>CO</span>
+            <strong>{{ "%.1f"|format(weather.current.air_quality.co) }}</strong>
+        </div>
+        <div class="pollutant-item">
+            <span>NO₂</span>
+            <strong>{{ "%.1f"|format(weather.current.air_quality.no2) }}</strong>
+        </div>
+        <div class="pollutant-item">
+            <span>O₃</span>
+            <strong>{{ "%.1f"|format(weather.current.air_quality.o3) }}</strong>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,14 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+{% extends "base.html" %}
+{% block content %}
+<div class="form-card">
+    <h2>Hello, {{ username }}!</h2>
+    <p class="subtitle">Enter any city, postal code, or country to view real-time weather and air quality.</p>
+
+    {% if error %}
+        <div class="alert-error">{{ error }}</div>
+    {% endif %}
+
     <form action="/weather_data" method="post">
-        <input type="text" name="location" id="location"/>
-        <button type="submit">Send location</button>
+        <input type="hidden" name="username" value="{{ username }}">
+        <div class="form-group">
+            <label for="location">City or Location</label>
+            <input type="text" name="location" id="location" placeholder="e.g., Hyderabad, Bengaluru, London" required />
+        </div>
+        <button type="submit" class="btn" style="width: 100%;">Get Live Weather</button>
     </form>
-</body>
-</html>
+
+    <div class="quick-cities">
+        <p>Quick Select Popular Cities:</p>
+        <div class="chip-row">
+            {% for city in ["Hyderabad", "Bengaluru", "Mumbai", "New Delhi", "London"] %}
+            <form action="/weather_data" method="post" style="display:inline;">
+                <input type="hidden" name="username" value="{{ username }}">
+                <input type="hidden" name="location" value="{{ city }}">
+                <button type="submit" class="btn btn-chip">{{ city }}</button>
+            </form>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
