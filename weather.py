@@ -8,7 +8,7 @@ app = FastAPI()
 app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")
 
-WEATHER_API_KEY = "3f3367b0d36b45d2ad494939260910"  # Replace with your WeatherAPI key
+WEATHER_API_KEY = "place_your_api_key"  # Replace with your WeatherAPI key
 
 
 @app.get("/", response_class=HTMLResponse)
